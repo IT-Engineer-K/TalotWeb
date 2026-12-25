@@ -4,7 +4,7 @@ import json, html, os
 BASE_URL = "https://it-engineer-k.github.io/TalotWeb/"
 PLAY_URL = "https://play.google.com/store/apps/details?id=com.konju.talot"
 MAIL = "funahkonju@gmail.com"
-APP = "今日のタロットタロット"
+APP = "今日のタロット"
 OUT = os.path.join(os.path.dirname(__file__), "..", "out")
 SRC = "/mnt/user-data/uploads/Talot/app/src/main/assets/text/ja/"
 
