@@ -3,7 +3,10 @@ from common import *
 import pages, cards, guide
 
 os.makedirs(OUT, exist_ok=True)
-shutil.copytree(os.path.join(os.path.dirname(__file__), "..", "assets"), os.path.join(OUT, "assets"), dirs_exist_ok=True)
+_assets_src = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "assets"))
+_assets_dst = os.path.abspath(os.path.join(OUT, "assets"))
+if _assets_src != _assets_dst:
+    shutil.copytree(_assets_src, _assets_dst, dirs_exist_ok=True)
 
 pages.index(); pages.features(); pages.howto(); pages.faq(); pages.contact(); pages.notfound()
 cs = cards.build()
@@ -38,17 +41,29 @@ icon = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
 <path d="{lit(54,52,15,0.375)}" fill="url(#mn)"/>
 </g>
 </svg>'''
-os.makedirs(os.path.join(OUT, "images"), exist_ok=True)
-open(os.path.join(OUT, "images", "icon.svg"), "w").write(icon)
+icon_path = os.path.join(OUT, "images", "icon.svg")
+if _assets_src != _assets_dst or not os.path.exists(icon_path):
+    os.makedirs(os.path.join(OUT, "images"), exist_ok=True)
+    with open(icon_path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(icon)
 
 # sitemap / robots
+LASTMOD = "2026-12-27"
 urls = []
 for f in sorted(glob.glob(os.path.join(OUT, "**", "*.html"), recursive=True)):
     rel = os.path.relpath(f, OUT).replace(os.sep, "/")
-    if rel == "404.html": continue
+    if rel == "404.html" or rel.startswith("_") or rel.startswith("out/"):
+        continue
     urls.append(BASE_URL + (rel[:-10] if rel.endswith("index.html") else rel))
-urls.append(BASE_URL + "privacypolicy.html")
+for static_page in ("privacypolicy.html",):
+    u = BASE_URL + static_page
+    if u not in urls and os.path.exists(os.path.join(OUT, static_page)):
+        urls.append(u)
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
-     "".join(f"  <url><loc>{u}</loc><lastmod>2026-09-30</lastmod></url>\n" for u in urls) + "</urlset>\n"
-open(os.path.join(OUT, "sitemap.xml"), "w").write(sm)
+     "".join(f"  <url><loc>{u}</loc><lastmod>{LASTMOD}</lastmod></url>\n" for u in urls) + "</urlset>\n"
+with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
+    f.write(sm)
+robots = f"User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}sitemap.xml\n"
+with open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8", newline="\n") as f:
+    f.write(robots)
 print(len(urls), "pages")

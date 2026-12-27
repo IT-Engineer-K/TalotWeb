@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://it-engineer-k.github.io/TalotWeb/sitemap.xml

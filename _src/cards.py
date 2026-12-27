@@ -80,15 +80,23 @@ def build():
 {cta_band(r, f"「{esc(c['name'])}」が出たら、あなたの相談ではどう読む？", "アプリでは、質問への答えに合わせて、カードの言葉をあなたの相談に合わせて届けます。")}
 '''
         desc = f"タロットカード「{c['name']}（{c['nameEn']}）」の意味。正位置は{up}、逆位置は{rv}。恋愛・人間関係・仕事・お金・生活・今日の運勢ごとに、意味とアドバイスをやさしい言葉で解説します。"
-        page(f"cards/{c['id']}.html", f"タロット「{c['name']}」の意味（正位置・逆位置）", desc, body,
-             crumbs=[("cards/index.html", "カードの意味"), (None, c["name"])], og_type="article", sticky=False)
+        card_ld = {
+            "@context": "https://schema.org", "@type": "Article",
+            "headline": f"タロット「{c['name']}」の意味（正位置・逆位置）",
+            "description": desc, "inLanguage": "ja",
+            "author": {"@type": "Person", "name": "船原滉樹"},
+            "publisher": {"@type": "Organization", "name": APP},
+            "datePublished": "2026-09-30", "dateModified": "2026-12-27",
+        }
+        page(f"cards/{c['id']}.html", f"タロット「{c['name']}」の意味（正位置・逆位置・恋愛・仕事）", desc, body,
+             crumbs=[("cards/index.html", "カードの意味"), (None, c["name"])], jsonld=[card_ld], og_type="article", sticky=False)
 
     # 一覧
     sections, nav = [], []
     for suit, (name, anchor, desc) in SUITS.items():
         group = [c for c in cards if c["suit"] == suit]
         nav.append(f'<a href="#{anchor}">{name}（{len(group)}枚）</a>')
-        links = "".join(f'<a class="card-link" href="{c["id"]}.html"><img src="{r}images/cards/{c["image"]}" alt="" loading="lazy" width="360" height="630">{esc(c["name"])}</a>' for c in group)
+        links = "".join(f'<a class="card-link" href="{c["id"]}.html"><img src="{r}images/cards/{c["image"]}" alt="タロットカード「{esc(c["name"])}」" loading="lazy" width="360" height="630">{esc(c["name"])}</a>' for c in group)
         sections.append(f'<h2 class="suit-title" id="{anchor}">{name}</h2><p class="suit-desc">{desc}</p><div class="card-grid">{links}</div>')
     body = f'''
 <section style="padding-top:30px">

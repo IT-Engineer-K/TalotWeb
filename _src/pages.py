@@ -229,7 +229,7 @@ def index():
     <div class="card-grid" style="margin-top:22px">
       {"".join(f'<a class="card-link" href="cards/{i}.html"><img src="{c}{i}.webp" alt="{n}" loading="lazy" width="360" height="630">{n}</a>' for i, n in [("major_00","愚者"),("major_01","魔術師"),("major_17","星"),("major_18","月"),("major_19","太陽"),("major_21","世界")])}
     </div>
-    <p style="margin-top:22px"><a href="cards/index.html">78枚すべてを見る ›</a></p>
+    <p style="margin-top:22px"><a href="cards/index.html">78枚すべてを見る ›</a>　<a href="guide/index.html">占いを学ぶ読み物一覧（タロット・数秘術・月齢） ›</a></p>
   </div>
 </section>
 
@@ -248,12 +248,13 @@ def index():
         "@context": "https://schema.org", "@type": "MobileApplication", "name": APP,
         "operatingSystem": "Android", "applicationCategory": "LifestyleApplication",
         "inLanguage": "ja", "url": BASE_URL, "installUrl": PLAY_URL,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"},
         "description": "質問に答えてカードを引くだけのタロット占いアプリ。仕事・人間関係・恋愛・お金・生活・今日の運勢を、やさしい言葉で占います。",
         "image": BASE_URL + "images/og.png",
     }
     page("index.html", None,
-         "質問に答えてカードを引くだけ。占い師と話しているような流れで、仕事・人間関係・恋愛・お金・生活・今日の運勢を、やさしい言葉で占うタロットアプリです。会員登録なし。",
-         body, jsonld=[app_ld], full_title=f"{APP}｜がんばる毎日に、今日のタロットの一枚を。")
+         "質問に答えてカードを引くだけ。占い師と話しているような流れで、仕事・人間関係・恋愛・お金・生活・今日の運勢を、やさしい言葉で占う無料タロット占いアプリです。会員登録なし。",
+         body, jsonld=[app_ld], full_title=f"{APP}｜やさしい無料タロット占いアプリ（恋愛・仕事・今日の運勢）")
 
 def features():
     r = ""
@@ -452,7 +453,8 @@ def notfound():
         for target in ["assets/", "images/", "index.html", "features.html", "howto.html", "cards/", "guide/", "faq.html", "contact.html", "privacypolicy.html"]:
             s = s.replace(a + target, a + "/TalotWeb/" + target)
     s = s.replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"')
-    open(f, "w", encoding="utf-8").write(s)
+    with open(f, "w", encoding="utf-8", newline="\n") as out_f:
+        out_f.write(s)
 
 if __name__ == "__main__":
     index(); features(); howto(); faq(); contact(); notfound()

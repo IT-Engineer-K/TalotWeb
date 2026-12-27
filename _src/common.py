@@ -5,8 +5,8 @@ BASE_URL = "https://it-engineer-k.github.io/TalotWeb/"
 PLAY_URL = "https://play.google.com/store/apps/details?id=com.konju.talot"
 MAIL = "funahkonju@gmail.com"
 APP = "今日のタロット"
-OUT = os.path.join(os.path.dirname(__file__), "..", "out")
-SRC = "/mnt/user-data/uploads/Talot/app/src/main/assets/text/ja/"
+OUT = os.path.abspath(os.environ.get("TALOTWEB_OUT") or os.path.join(os.path.dirname(__file__), ".."))
+SRC = os.environ.get("TALOT_TEXT_DIR") or r"C:\Users\Owner\AndroidStudioProjects\Talot\app\src\main\assets\text\ja" + os.sep
 
 def load(name):
     return json.load(open(SRC + name, encoding="utf-8"))
@@ -80,6 +80,7 @@ def page(path, title, desc, body, *, crumbs=None, jsonld=None, sticky=True, head
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{BASE_URL}images/og.png">
+<meta property="og:image:alt" content="{APP}">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{r}images/icon.svg" type="image/svg+xml">
@@ -145,7 +146,8 @@ def page(path, title, desc, body, *, crumbs=None, jsonld=None, sticky=True, head
 '''
     dest = os.path.join(OUT, path)
     os.makedirs(os.path.dirname(dest), exist_ok=True)
-    open(dest, "w", encoding="utf-8").write(doc)
+    with open(dest, "w", encoding="utf-8", newline="\n") as f:
+        f.write(doc)
     return path
 
 def cta_band(r, title="ひと息つきたくなったら、カードを1枚。", text="質問に答えるだけで、今の気持ちがすっと整理できます。"):

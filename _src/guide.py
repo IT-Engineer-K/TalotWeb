@@ -69,7 +69,7 @@ def article(slug, lead, body, refs, related, head_extra="", cta=True):
 '''
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": title, "description": lead,
           "inLanguage": "ja", "author": {"@type": "Person", "name": "船原滉樹"},
-          "publisher": {"@type": "Organization", "name": APP}, "datePublished": "2026-09-30", "dateModified": "2026-09-30"}
+          "publisher": {"@type": "Organization", "name": APP}, "datePublished": "2026-09-30", "dateModified": "2026-12-27"}
     page(f"guide/{slug}.html", title, f"{title}。{lead}", html_, crumbs=[("guide/index.html", "読み物"), (None, title)],
          jsonld=[ld], head_extra=head_extra, og_type="article", sticky=False)
 
