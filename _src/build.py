@@ -1,6 +1,6 @@
 import os, shutil, glob, math
 from common import *
-import pages, cards, guide
+import pages, cards, guide, trial
 
 os.makedirs(OUT, exist_ok=True)
 _assets_src = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "assets"))
@@ -11,6 +11,7 @@ if _assets_src != _assets_dst:
 pages.index(); pages.features(); pages.howto(); pages.faq(); pages.contact(); pages.notfound()
 cs = cards.build()
 guide.build(cs)
+trial.build(cs)
 
 # アイコン（ロゴ案 C2 をSVGに）
 def lit(cx, cy, r, p):

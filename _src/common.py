@@ -15,6 +15,7 @@ esc = html.escape
 
 NAV = [
     ("index.html", "トップ"),
+    ("trial.html", "1枚体験"),
     ("features.html", "特長"),
     ("howto.html", "使い方"),
     ("cards/index.html", "カードの意味"),
@@ -113,6 +114,7 @@ def page(path, title, desc, body, *, crumbs=None, jsonld=None, sticky=True, head
       <div>
         <h2>アプリについて</h2>
         <ul>
+          <li><a href="{r}trial.html">1枚引き無料体験</a></li>
           <li><a href="{r}features.html">特長</a></li>
           <li><a href="{r}howto.html">使い方</a></li>
           <li><a href="{r}faq.html">よくある質問</a></li>

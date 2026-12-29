@@ -127,7 +127,7 @@ def index():
       <p class="eyebrow">タロット占いアプリ</p>
       <h1>がんばる毎日に、<br><span class="gold">今日のタロット</span>の一枚を。</h1>
       <p class="lead">質問に答えて、カードを引くだけ。<br>占い師と話しているような、やさしい言葉の流れで、今の気持ちを整理できます。</p>
-      <div class="btn-row">{play_button(r)}<a class="btn btn-ghost" href="howto.html">使い方を見る</a></div>
+      <div class="btn-row"><a class="btn btn-primary" href="trial.html">{ICONS["star"]}ブラウザで1枚体験</a><a class="btn btn-ghost" href="howto.html">使い方を見る</a>{play_button(r, "btn btn-ghost")}</div>
       <p class="btn-note">Android 対応・会員登録なし・入力した情報は端末の中だけ</p>
     </div>
     <div class="hero-visual" aria-hidden="true">
@@ -154,6 +154,14 @@ def index():
       <li>理由はないけれど、心が少し疲れている</li>
     </ul>
     <p class="muted" style="margin-top:22px">占いは、答えを決めるものではなく、気持ちを整えるきっかけ。{APP}は、日々の「参考にする占い」を大切にしています。</p>
+    <div class="panel" style="margin-top:24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+      <div>
+        <p class="eyebrow" style="margin:0 0 4px">WEB ミニ体験</p>
+        <p style="margin:0;font-family:var(--serif);font-size:20px">ダウンロードの前に、ブラウザで1枚引いてみる</p>
+        <p class="muted small" style="margin:4px 0 0">恋愛・人間関係・仕事・今日のヒントから選んで、1枚目の要点と問いかけを受け取れます（無料・登録不要）。</p>
+      </div>
+      <a class="btn btn-primary" href="trial.html">{ICONS["star"]}1枚引いてみる</a>
+    </div>
   </div>
 </section>
 
@@ -450,7 +458,7 @@ def notfound():
     f = os.path.join(OUT, p)
     s = open(f, encoding="utf-8").read()
     for a in ['href="', 'src="']:
-        for target in ["assets/", "images/", "index.html", "features.html", "howto.html", "cards/", "guide/", "faq.html", "contact.html", "privacypolicy.html"]:
+        for target in ["assets/", "images/", "index.html", "trial.html", "features.html", "howto.html", "cards/", "guide/", "faq.html", "contact.html", "privacypolicy.html"]:
             s = s.replace(a + target, a + "/TalotWeb/" + target)
     s = s.replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"')
     with open(f, "w", encoding="utf-8", newline="\n") as out_f:
