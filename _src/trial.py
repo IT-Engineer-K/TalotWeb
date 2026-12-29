@@ -3,10 +3,19 @@ import json
 from common import APP, BASE_URL, ICONS, PLAY_URL, esc, fill, page
 
 TRIAL_THEMES = [
-    ("love", "恋愛（あの人の気持ち）", "あの人との関係や、今の恋の向き合い方を見ます。"),
-    ("relationships", "人間関係（職場・家族）", "身近な人や職場での関わりを、落ち着いて整理します。"),
-    ("work", "仕事（これから・進め方）", "今の仕事や学び、次の一歩のヒントを受け取ります。"),
-    ("today", "今日のヒント（1日の流れ）", "今日をどう過ごすか、心の持ち方を1枚で確かめます。"),
+    ("love", "恋愛（あの人の気持ち・連絡）", "あの人の気持ちや連絡を待つ時間、今の恋の距離感を落ち着いて見つめます。"),
+    ("relationships", "人間関係（職場・誰にも言えない悩み）", "職場や身近な人との関わりで誰にも言えないモヤモヤを、1枚で整理します。"),
+    ("work", "仕事（決断・進め方・二択の迷い）", "仕事の決断や進め方、二択で迷ったときの視点を静かに確かめます。"),
+    ("today", "今日のヒント（モヤモヤ整理・1日の流れ）", "なんとなくモヤモヤする日や朝に、今日をどう過ごすかのヒントを受け取ります。"),
+]
+
+TRIAL_FAQ = [
+    ("会員登録やメールアドレスなしで、ブラウザから今すぐ1枚引きできますか？",
+     "はい、登録もログインも必要ありません。このページを開いたままブラウザ上で、78枚から1枚引き（ワンオラクル）を無料で試せます。"),
+    ("恋愛（あの人の気持ち・連絡）や仕事の決断、二択の迷いも試せますか？",
+     "はい。いま気になるテーマを4つから選び、1枚目の要点と「立ち止まる問いかけ」を受け取れます。具体的な二択（二者択一スプレッド）や48問の質問から3枚で整理したいときは、アプリ版をご利用いただけます。"),
+    ("誰にも知られずに使いたいのですが、履歴や相談内容は外に送られますか？",
+     "この体験ページで選んだテーマや引いたカードはブラウザの中だけで処理し、外部へ送信しません。アプリ版でも会員登録はなく、相手のお名前や占いの履歴はスマートフォンの端末内だけに保存されます。"),
 ]
 
 REFLECTION_PROMPTS = {
@@ -61,12 +70,16 @@ def build(cards):
         f'<strong>{esc(label)}</strong><span>{esc(lead)}</span></button>'
         for idx, (k, label, lead) in enumerate(TRIAL_THEMES)
     )
+    faq_items = "".join(
+        f'<details><summary>{esc(q)}</summary><div class="a"><p>{esc(a)}</p></div></details>'
+        for q, a in TRIAL_FAQ
+    )
     body = f'''
 <section style="padding-top:30px">
   <div class="narrow">
-    <p class="eyebrow">WEB ミニ体験</p>
-    <h1 class="sec-title" style="font-size:34px">ブラウザで、今日の1枚を引いてみる</h1>
-    <p class="sec-lead">いま気になっていることをひとつ選んで、カードを1枚だけ引いてみませんか。タロットを知らなくても、やさしい言葉とひとつの問いかけで気持ちを整理できます。</p>
+    <p class="eyebrow">WEB ミニ体験（登録不要・ブラウザ完結）</p>
+    <h1 class="sec-title" style="font-size:34px">登録不要・ブラウザで今すぐ、今日の1枚引き</h1>
+    <p class="sec-lead">会員登録やメールアドレスの入力なしで、78枚からワンオラクル（1枚引き）を無料で試せます。恋愛（あの人の気持ち・連絡）や仕事の決断、二択や誰にも言えないモヤモヤを、やさしい言葉とひとつの問いかけで整理してみませんか。</p>
 
     <div class="panel trial-box" id="trial-app" data-play-url="{PLAY_URL}">
       <div class="trial-step">
@@ -86,7 +99,7 @@ def build(cards):
                 <span>{APP}</span>
               </div>
             </div>
-            <p class="muted small" id="trial-status" aria-live="polite" style="margin:14px 0 0">選択中のテーマ：<strong id="trial-selected-label">恋愛（あの人の気持ち）</strong></p>
+            <p class="muted small" id="trial-status" aria-live="polite" style="margin:14px 0 0">選択中のテーマ：<strong id="trial-selected-label">恋愛（あの人の気持ち・連絡）</strong></p>
             <div class="btn-row" style="justify-content:center;margin-top:16px">
               <button type="button" class="btn btn-primary" id="trial-draw-btn">{ICONS["star"]}カードを1枚引く</button>
             </div>
@@ -116,8 +129,8 @@ def build(cards):
             </div>
 
             <div class="trial-cta-box">
-              <p style="margin:0 0 6px;font-family:var(--serif);font-size:20px">この先の流れとアドバイスまで「3枚」で深く読む</p>
-              <p class="muted small" style="margin:0 0 16px">アプリ「{APP}」では、質問への答えに合わせて今の状況・これからの流れ・アドバイスを対話のように読めます（無料・使い始めて7日間は広告なし・会員登録不要）。</p>
+              <p style="margin:0 0 6px;font-family:var(--serif);font-size:20px">二択や今の悩みに合わせて「3枚」でさらに深く整理する</p>
+              <p class="muted small" style="margin:0 0 16px">アプリ「{APP}」では、48問・131通りの質問への答えに合わせて1枚引き・スリーカード・二者択一から占い方を自動で選びます。誰にも見られず記録を残せる端末内保存（ログイン不要・相手の名前も外部送信なし・月齢アイコン付き・使い始めて7日間は広告なし）です。</p>
               <div class="btn-row" style="justify-content:center">
                 <a class="btn btn-primary" href="{PLAY_URL}" target="_blank" rel="noopener">{ICONS["play"]}アプリで続きを読む（Google Play）</a>
                 <a class="btn btn-ghost" id="trial-detail-link" href="cards/index.html">このカードの詳細ページを読む</a>
@@ -133,6 +146,12 @@ def build(cards):
       </div>
 
       <p class="muted small center" style="margin:22px 0 0">選んだテーマや引いたカードはブラウザの中だけで処理し、外部へ送信しません。</p>
+    </div>
+
+    <div class="faq" style="margin-top:34px">
+      <p class="eyebrow">よくある質問</p>
+      <h2 style="margin-top:0">1枚引き体験について</h2>
+      {faq_items}
     </div>
 
     <div class="panel" style="margin-top:22px">
@@ -152,14 +171,26 @@ def build(cards):
         "inLanguage": "ja",
         "url": BASE_URL + "trial.html",
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"},
-        "description": "登録不要・無料で試せるタロット1枚引きミニ体験。恋愛・人間関係・仕事・今日のヒントから選んで、今の気持ちを整える1枚を引けます。",
+        "description": "会員登録・メール不要で今すぐ引けるタロット1枚引き（ワンオラクル）無料体験。恋愛（あの人の気持ち・連絡）・人間関係・仕事（決断・二択）・モヤモヤの整理に対応。",
+    }
+    faq_jsonld = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": q,
+                "acceptedAnswer": {"@type": "Answer", "text": a},
+            }
+            for q, a in TRIAL_FAQ
+        ],
     }
     page(
         "trial.html",
-        "ブラウザで1枚引き無料体験",
-        "会員登録なし・無料で試せるタロット1枚引きミニ体験。恋愛・人間関係・仕事・今日のヒントから選び、1枚目の要点と内省の問いかけを受け取れます。",
+        "タロット1枚引き無料体験（登録不要・ブラウザですぐ引ける）",
+        "会員登録・メール不要。ブラウザ上で78枚から今すぐ1枚引けるタロット無料体験（ワンオラクル）。恋愛（あの人の気持ち・連絡）・人間関係・仕事・二択やモヤモヤの整理に、1枚目の要点と内省の問いかけを返します。",
         body,
         crumbs=[(None, "1枚引き体験")],
-        jsonld=[ld],
+        jsonld=[ld, faq_jsonld],
         sticky=False,
     )

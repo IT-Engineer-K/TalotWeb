@@ -74,6 +74,14 @@ def build():
   {pos_block(c, "upright", "正位置", "")}
   {pos_block(c, "reversed", "逆位置", " rev")}
   <p class="muted small" style="margin-top:28px">このページの文章は、アプリ「{APP}」の結果に使っている文章です。アプリでは、あなたの相談や、カードが出た位置（今の状況・これからの流れ・アドバイス）に合わせて、この中から文章を選びます。逆位置の読み方は<a href="{r}guide/reversed.html">逆位置のこと</a>をご覧ください。</p>
+  <div class="panel" style="margin-top:24px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between">
+    <div>
+      <p class="eyebrow" style="margin:0 0 4px">WEB ミニ体験（登録不要）</p>
+      <p style="margin:0;font-family:var(--serif);font-size:19px">今の悩みを1つ選んで1枚引いてみる</p>
+      <p class="muted small" style="margin:4px 0 0">「{esc(c['name'])}」の意味を読んだあと、ブラウザ上で78枚から今日の1枚（ワンオラクル）を無料で試せます。</p>
+    </div>
+    <a class="btn btn-primary" href="{r}trial.html">{ICONS["star"]}今の悩みを1つ選んで1枚引いてみる</a>
+  </div>
   {pager}
   <p class="center" style="margin-top:22px"><a href="index.html">カードの意味の一覧へ</a></p>
 </div>
