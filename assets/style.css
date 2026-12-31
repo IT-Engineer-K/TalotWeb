@@ -371,7 +371,7 @@ th { color: var(--gold); font-weight: 500; white-space: nowrap; }
   .btn, .card-link img, .trial-theme-btn { transition: none; }
 }
 
-/* ブラウザ1枚引きミニ体験（B-1a） */
+/* ブラウザ1枚引きミニ体験 */
 .trial-box { padding: 30px 26px; }
 .trial-themes { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .trial-theme-btn {

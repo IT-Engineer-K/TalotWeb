@@ -80,7 +80,7 @@ def build():
       <p style="margin:0;font-family:var(--serif);font-size:19px">今の悩みを1つ選んで1枚引いてみる</p>
       <p class="muted small" style="margin:4px 0 0">「{esc(c['name'])}」の意味を読んだあと、ブラウザ上で78枚から今日の1枚（ワンオラクル）を無料で試せます。</p>
     </div>
-    <a class="btn btn-primary" href="{r}trial.html">{ICONS["star"]}今の悩みを1つ選んで1枚引いてみる</a>
+    <a class="btn btn-primary" href="{r}trial.html">{ICONS["star"]}1枚引いてみる</a>
   </div>
   {pager}
   <p class="center" style="margin-top:22px"><a href="index.html">カードの意味の一覧へ</a></p>

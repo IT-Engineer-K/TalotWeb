@@ -120,6 +120,7 @@ def build(cards):
                   <p id="trial-meaning" style="margin:0 0 10px"></p>
                   <p class="muted small" id="trial-advice" style="margin:0"></p>
                 </div>
+                <p class="small" style="margin:12px 0 0"><a id="trial-detail-link" href="cards/index.html">このカードの詳細ページを読む</a></p>
               </div>
             </div>
 
@@ -130,10 +131,9 @@ def build(cards):
 
             <div class="trial-cta-box">
               <p style="margin:0 0 6px;font-family:var(--serif);font-size:20px">二択や今の悩みに合わせて「3枚」でさらに深く整理する</p>
-              <p class="muted small" style="margin:0 0 16px">アプリ「{APP}」では、48問・131通りの質問への答えに合わせて1枚引き・スリーカード・二者択一から占い方を自動で選びます。誰にも見られず記録を残せる端末内保存（ログイン不要・相手の名前も外部送信なし・月齢アイコン付き・使い始めて7日間は広告なし）です。</p>
+              <p class="muted small" style="margin:0 0 16px">アプリ「{APP}」では、48問・131通りの質問への答えに合わせて1枚引き・スリーカード・二者択一から選びます。登録不要で、占いの履歴も端末の中だけに保存できます。</p>
               <div class="btn-row" style="justify-content:center">
-                <a class="btn btn-primary" href="{PLAY_URL}" target="_blank" rel="noopener">{ICONS["play"]}アプリで続きを読む（Google Play）</a>
-                <a class="btn btn-ghost" id="trial-detail-link" href="cards/index.html">このカードの詳細ページを読む</a>
+                <a class="btn btn-primary" href="{PLAY_URL}" target="_blank" rel="noopener">{ICONS["play"]}アプリで3枚引きを試す（Google Play）</a>
               </div>
             </div>
 
