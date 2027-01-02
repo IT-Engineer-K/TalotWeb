@@ -49,7 +49,7 @@ if _assets_src != _assets_dst or not os.path.exists(icon_path):
         f.write(icon)
 
 # sitemap / robots
-LASTMOD = "2026-12-27"
+LASTMOD = "2027-01-02"
 urls = []
 for f in sorted(glob.glob(os.path.join(OUT, "**", "*.html"), recursive=True)):
     rel = os.path.relpath(f, OUT).replace(os.sep, "/")
